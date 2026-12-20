@@ -260,6 +260,7 @@ footer{text-align:center;padding:30px 20px 40px;color:var(--blush);font-size:14p
   // ====== CHANGE YOUR DETAILS HERE ======
   const NAME = "Aisha Gupta";
   const FROM = "Shivam Gupta";
+  const NOTIFY_EMAIL = "shivamguptama007@gmail.com"; // gets an email when the Yes/No answer is clicked (FormSubmit)
   const BDAY = new Date(2026, 11, 21, 0, 0, 0);
   const REASONS = [
     "Your smile can fix anyone's bad day",
@@ -412,8 +413,13 @@ Happy Birthday!`;
 
   // the question
   const reply = $("reply");
+  const tell = answer => {
+    const body = new URLSearchParams({_subject: NAME + " answered your birthday question", answer, time: new Date().toLocaleString(), _template: "table", _captcha: "false"});
+    try { fetch("https://formsubmit.co/ajax/" + NOTIFY_EMAIL, {method: "POST", headers: {Accept: "application/json"}, body, keepalive: true}).catch(() => {}); } catch(e){}
+  };
   $("yes").addEventListener("click", () => {
     $("choices").hidden = true;
+    tell("YES - Yes, let's go ☕💖");
     reply.textContent = "Really?! You didn't just make my day, you made my whole year. See you soon!";
     burst(220); setTimeout(() => burst(160), 600);
     window.__boost3d && window.__boost3d();
@@ -421,6 +427,7 @@ Happy Birthday!`;
   });
   $("no").addEventListener("click", () => {
     $("choices").hidden = true;
+    tell("NO - Let's stay friends for now");
     reply.textContent = "That's completely okay, honestly. Your friendship means a lot to me, and it always will. Happy Birthday once again!";
   });
 }
